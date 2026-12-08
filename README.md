@@ -43,3 +43,45 @@ Supply_Chain_Control_Tower_DS_Capstone/
    ```bash
    streamlit run app.py
    ```
+
+
+## Docker Deployment
+
+This project is containerized using Docker and published on Docker Hub.
+
+**Docker Hub Image:**  
+https://hub.docker.com/r/manapatilokesh/supply-chain-control-tower
+
+### Run using Docker
+
+Pull the image:
+
+```bash
+docker pull manapatilokesh/supply-chain-control-tower:v1
+```
+
+Run the application:
+
+```bash
+docker run -d -p 8501:8501 --name supply-chain-app manapatilokesh/supply-chain-control-tower:v1
+```
+
+Open in your browser:
+
+http://localhost:8501
+
+### Stop the application
+
+```bash
+docker stop supply-chain-app
+```
+
+### Technologies
+
+- Python 3.11
+- Streamlit
+- Docker
+- Docker Hub
+- NumPy, Pandas, Statsmodels
+- Scikit-learn
+
