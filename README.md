@@ -1,10 +1,10 @@
-# Supply Chain Control Tower - Data Science Capstone
+# Supply Chain Control Tower
 
 This project contains the complete Data Science & Predictive Analytics implementation for the Enterprise Supply Chain Control Tower (Meridian Consumer Products Ltd).
 
 ## Folder Structure
 ```
-Supply_Chain_Control_Tower_DS_Capstone/
+Supply_Chain_Control_Tower/
 ├── README.md                              # Full setup instructions
 ├── app.py                                 # Streamlit UI dashboard
 ├── requirements.txt                       # Dependencies list
