@@ -1,10 +1,14 @@
 import pandas as pd
 import numpy as np
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+DATA_DIR = BASE_DIR / "data"
 
 def calculate_supplier_scores():
     print("Loading purchase order and supplier data...")
-    df_po = pd.read_csv("../data/fact_po_line.csv")
-    df_sup = pd.read_csv("../data/dim_supplier.csv")
+    df_po = pd.read_csv(DATA_DIR / "fact_po_line.csv")
+    df_sup = pd.read_csv(DATA_DIR / "dim_supplier.csv")
     
     agg = df_po.groupby("supplier_id").agg(
         on_time_rate=("on_time_flag", "mean"),
@@ -42,6 +46,7 @@ def calculate_supplier_scores():
     agg["risk_tier"] = agg["composite_score"].apply(assign_tier)
     print("Supplier risk scoring complete.")
     print(agg[["supplier_id", "composite_score", "risk_tier"]].head())
+    return agg
 
 if __name__ == "__main__":
     calculate_supplier_scores()

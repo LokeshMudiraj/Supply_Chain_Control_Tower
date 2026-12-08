@@ -48,8 +48,14 @@ def evaluate_sarima_accuracy(test_steps=4):
         print(f"Root Mean Square Error (RMSE): {rmse:.2f} units")
         print(f"Mean Absolute Percentage Error (MAPE): {mape:.2f}%")
         print("==============================")
+        return {
+        "mae": float(mae),
+        "rmse": float(rmse),
+        "mape": float(mape)
+        }
     except Exception as e:
         print(f"Error during evaluation: {e}")
+        raise
 
 if __name__ == "__main__":
     evaluate_sarima_accuracy()

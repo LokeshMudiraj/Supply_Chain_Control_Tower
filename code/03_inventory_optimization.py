@@ -1,11 +1,15 @@
 import pandas as pd
 import numpy as np
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+DATA_DIR = BASE_DIR / "data"
 
 def optimize_inventory():
     print("Loading inventory and demand data...")
-    df_demand = pd.read_csv("../data/fact_demand_weekly.csv")
-    df_sku = pd.read_csv("../data/dim_sku.csv")
-    df_inv = pd.read_csv("../data/fact_inventory_snapshot.csv")
+    df_demand = pd.read_csv(DATA_DIR / "fact_demand_weekly.csv")
+    df_sku = pd.read_csv(DATA_DIR / "dim_sku.csv")
+    df_inv = pd.read_csv(DATA_DIR / "fact_inventory_snapshot.csv")
     
     Z_dict = {"A": 2.054, "B": 1.645, "C": 1.282}
     
@@ -29,6 +33,7 @@ def optimize_inventory():
                                     
     print("Inventory optimization complete.")
     print(merged[["sku_id", "wh_id", "safety_stock", "reorder_point", "reorder_qty"]].head())
+    return merged
 
 if __name__ == "__main__":
     optimize_inventory()
